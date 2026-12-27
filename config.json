@@ -91,6 +91,69 @@
       ],
       "limit": 50,
       "enabled": true
+    },
+    {
+      "name": "archaeology-magazine",
+      "url": "https://www.archaeology.org/feed",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "archaeology-news",
+      "url": "https://archaeologymag.com/feed/",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "heritagedaily",
+      "url": "https://www.heritagedaily.com/category/archaeology-news/feed",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "sciencedaily-archaeology",
+      "url": "https://www.sciencedaily.com/rss/fossils_ruins/archaeology.xml",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "archaeology-orkney",
+      "url": "https://archaeologyorkney.com/feed/",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "historical-archaeology",
+      "url": "https://sha.org/feed/",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "stone-pages",
+      "url": "https://www.stonepages.com/news/index.rdf",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
     }
   ]
 }
