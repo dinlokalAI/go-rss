@@ -24,3 +24,13 @@ func TestAdditionalProviders(t *testing.T) {
 		if err != nil || len(items) != 1 || items[0].Title != tt.title { t.Fatalf("%s: %v %v", tt.kind, items, err) }
 	}
 }
+
+func TestAutoProvider(t *testing.T) {
+	for _, body := range []string{
+		`{"items":[{"id":"a","title":"Test","url":"https://example.com/a"}]}`,
+		`<rss version="2.0"><channel><title>Feed</title><item><title>Test</title><link>https://example.com/a</link></item></channel></rss>`,
+	} {
+		items, err := parseProvider("", []byte(body))
+		if err != nil || len(items) != 1 || items[0].Title != "Test" { t.Fatalf("auto: %v %v", items, err) }
+	}
+}
