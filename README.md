@@ -44,3 +44,18 @@ Direkt RSS-export returnerar 0 vid framgång, 2 vid delvis hämtning och 1 vid f
 Lägg bara till källor du litar på. Flödesinnehåll är extern, obetrodd data. Källornas tillgänglighet har inte liveverifierats. Ämnessignaler och olika länkdomäner betyder inte oberoende faktabekräftelse. Kontrollera original och villkor innan vidarepublicering.
 
 Go-testfallen använder lokala fixtures. Kompilering och körning av tester behöver verifieras i en miljö med Go-kompilator.
+
+## JSON sources
+
+Set the optional feed field `type` to `hn_algolia` or `remotive`. Existing RSS/Atom feeds need no changes.
+
+Example feed entries:
+
+```json
+[
+  {"name":"hn-go","type":"hn_algolia","url":"https://hn.algolia.com/api/v1/search_by_date?query=golang&tags=story","enabled":true,"limit":20},
+  {"name":"remote-jobs","type":"remotive","url":"https://remotive.com/api/remote-jobs","enabled":true,"limit":20}
+]
+```
+
+Respect provider rate limits and attribution requirements. Live endpoint availability is not guaranteed.
