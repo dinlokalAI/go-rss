@@ -59,3 +59,17 @@ Example feed entries:
 ```
 
 Respect provider rate limits and attribution requirements. Live endpoint availability is not guaranteed.
+
+## Universal feeder
+
+Additional provider types: `json_feed` (JSON Feed 1.x) and `github_releases` (public GitHub REST release list). For GitHub releases, prefer Atom when API rate limits are a concern.
+
+Example URLs for existing RSS/Atom support:
+- https://github.com/ggml-org/llama.cpp/releases.atom
+- https://github.com/ollama/ollama/releases.atom
+- Mastodon public profile URL followed by .rss
+- Substack publication URL followed by /feed
+
+RSSHub and RSS-Bridge can be deployed separately; add their generated RSS/Atom URLs to feeds. No bridge is bundled or required. Native ATProto, Nostr, email ingestion and page change detection are future work.
+
+Run go test ./... and go build ./... before deployment. Live sources require separate validation.
