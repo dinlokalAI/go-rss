@@ -174,6 +174,36 @@
       ],
       "limit": 20,
       "enabled": true
+    },
+    {
+      "name": "black-vault",
+      "url": "https://www.theblackvault.com/documentarchive/feed/",
+      "tags": [
+        "anomalies",
+        "declassified"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "the-debrief",
+      "url": "https://thedebrief.org/feed/",
+      "tags": [
+        "anomalies",
+        "science"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "muckrock",
+      "url": "https://www.muckrock.com/news/feeds/",
+      "tags": [
+        "public-records",
+        "investigative"
+      ],
+      "limit": 25,
+      "enabled": true
     }
   ]
 }
