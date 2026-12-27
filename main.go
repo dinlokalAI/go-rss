@@ -37,6 +37,7 @@ type Config struct {
 
 type FeedConfig struct {
 	Name    string   `json:"name"`
+	Type    string   `json:"type,omitempty"`
 	URL     string   `json:"url"`
 	Tags    []string `json:"tags"`
 	Limit   int      `json:"limit"`
@@ -286,7 +287,7 @@ func fetchFeed(ctx context.Context, client *http.Client, userAgent string, feed 
 	if len(body) > maxResponseBytes {
 		return nil, fmt.Errorf("response exceeds %d bytes", maxResponseBytes)
 	}
-	rawItems, err := parseFeed(body)
+	rawItems, err := parseProvider(feed.Type, body)
 	if err != nil {
 		return nil, err
 	}
@@ -349,6 +350,7 @@ func normalizeTime(value string) string {
 	}
 	layouts := []string{
 		time.RFC3339Nano,
+		"2006-01-02T15:04:05",
 		time.RFC1123Z,
 		time.RFC1123,
 		time.RFC822Z,
