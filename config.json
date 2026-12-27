@@ -2,8 +2,95 @@
   "user_agent": "go-rss/0.1 (+local)",
   "timeout_seconds": 15,
   "feeds": [
-    {"name": "go-blog", "url": "https://go.dev/blog/feed.atom", "tags": ["programming"], "limit": 10, "enabled": true},
-    {"name": "hacker-news", "url": "https://hnrss.org/frontpage", "tags": ["technology"], "limit": 10, "enabled": true},
-    {"name": "openstreetmap", "url": "https://blog.openstreetmap.org/feed/", "tags": ["open-data"], "limit": 10, "enabled": true}
+    {
+      "name": "go-blog",
+      "url": "https://go.dev/blog/feed.atom",
+      "tags": [
+        "programming"
+      ],
+      "limit": 10,
+      "enabled": true
+    },
+    {
+      "name": "hacker-news",
+      "url": "https://hnrss.org/frontpage",
+      "tags": [
+        "technology"
+      ],
+      "limit": 10,
+      "enabled": true
+    },
+    {
+      "name": "openstreetmap",
+      "url": "https://blog.openstreetmap.org/feed/",
+      "tags": [
+        "open-data"
+      ],
+      "limit": 10,
+      "enabled": true
+    },
+    {
+      "name": "arxiv-ai",
+      "url": "https://rss.arxiv.org/rss/cs.AI",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "arxiv-ml",
+      "url": "https://rss.arxiv.org/rss/cs.LG",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "arxiv-nlp",
+      "url": "https://rss.arxiv.org/rss/cs.CL",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "arxiv-vision",
+      "url": "https://rss.arxiv.org/rss/cs.CV",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "arxiv-robotics",
+      "url": "https://rss.arxiv.org/rss/cs.RO",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "nature",
+      "url": "https://www.nature.com/nature.rss",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "huggingface-blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    }
   ]
 }
