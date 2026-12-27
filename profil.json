@@ -2,8 +2,113 @@
   "Name": "Go RSS",
   "MinSources": 2,
   "Topics": {
-    "Programmering": ["go", "programming", "software", "code", "programmering"],
-    "Teknik": ["technology", "hardware", "teknik", "computer"],
-    "Öppna data": ["open data", "openstreetmap", "mapping", "map", "öppna data"]
+    "Programmering": [
+      "go",
+      "programming",
+      "software",
+      "code",
+      "programmering"
+    ],
+    "Teknik": [
+      "technology",
+      "hardware",
+      "teknik",
+      "computer"
+    ],
+    "Öppna data": [
+      "open data",
+      "openstreetmap",
+      "mapping",
+      "map",
+      "öppna data"
+    ],
+    "Edge AI": [
+      "TinyML",
+      "MobileNet",
+      "small language models",
+      "CPU inference",
+      "ONNX",
+      "GGUF"
+    ],
+    "AI-agenter": [
+      "MCP",
+      "ACP",
+      "agent orchestration",
+      "CLI agents"
+    ],
+    "Fri mjukvara": [
+      "FOSS",
+      "open source",
+      "self-hosted",
+      "software alternatives"
+    ],
+    "Intäkter": [
+      "freelance",
+      "microjobs",
+      "digital products",
+      "software consulting",
+      "free credits"
+    ],
+    "Offline-teknik": [
+      "Kiwix",
+      "offline-first",
+      "mesh",
+      "LoRa",
+      "BBS",
+      "I2P"
+    ],
+    "Elektronik": [
+      "ESP32",
+      "SDR",
+      "LiDAR",
+      "radar",
+      "sensors"
+    ],
+    "Reparation": [
+      "right to repair",
+      "e-waste",
+      "battery repair",
+      "electric scooter repair"
+    ],
+    "Spelutveckling": [
+      "Phaser",
+      "deterministic game engine",
+      "multiplayer",
+      "quiz engine"
+    ],
+    "Forskning": [
+      "scientific discovery",
+      "biochemistry",
+      "botany",
+      "pharmacology"
+    ],
+    "Geodata och historia": [
+      "open geodata",
+      "historical maps",
+      "urban development"
+    ],
+    "Digital produktion": [
+      "TTS",
+      "SVG",
+      "animation",
+      "audiobooks",
+      "video pipeline"
+    ],
+    "Kunskapsdatabaser": [
+      "DuckDB",
+      "GLiNER",
+      "GLiREL",
+      "knowledge graph"
+    ],
+    "Alternativ infrastruktur": [
+      "decentralized networks",
+      "serverless",
+      "P2P"
+    ],
+    "Digitala arkiv": [
+      "public domain",
+      "digital archives",
+      "retro computing"
+    ]
   }
 }
