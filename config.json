@@ -2,8 +2,239 @@
   "user_agent": "go-rss/0.1 (+local)",
   "timeout_seconds": 15,
   "feeds": [
-    {"name": "go-blog", "url": "https://go.dev/blog/feed.atom", "tags": ["programming"], "limit": 10, "enabled": true},
-    {"name": "hacker-news", "url": "https://hnrss.org/frontpage", "tags": ["technology"], "limit": 10, "enabled": true},
-    {"name": "openstreetmap", "url": "https://blog.openstreetmap.org/feed/", "tags": ["open-data"], "limit": 10, "enabled": true}
+    {
+      "name": "go-blog",
+      "url": "https://go.dev/blog/feed.atom",
+      "tags": [
+        "programming"
+      ],
+      "limit": 10,
+      "enabled": true
+    },
+    {
+      "name": "hacker-news",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?tags=front_page",
+      "tags": [
+        "technology"
+      ],
+      "limit": 10,
+      "enabled": true,
+      "type": "hn_algolia"
+    },
+    {
+      "name": "openstreetmap",
+      "url": "https://blog.openstreetmap.org/feed/",
+      "tags": [
+        "open-data"
+      ],
+      "limit": 10,
+      "enabled": true
+    },
+    {
+      "name": "arxiv-ai",
+      "url": "https://rss.arxiv.org/rss/cs.AI",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "arxiv-ml",
+      "url": "https://rss.arxiv.org/rss/cs.LG",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "arxiv-nlp",
+      "url": "https://rss.arxiv.org/rss/cs.CL",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "arxiv-vision",
+      "url": "https://rss.arxiv.org/rss/cs.CV",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "arxiv-robotics",
+      "url": "https://rss.arxiv.org/rss/cs.RO",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "nature",
+      "url": "https://www.nature.com/nature.rss",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "huggingface-blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "tags": [
+        "ai-research"
+      ],
+      "limit": 50,
+      "enabled": true
+    },
+    {
+      "name": "archaeology-magazine",
+      "url": "https://www.archaeology.org/feed",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "archaeology-news",
+      "url": "https://archaeologymag.com/feed/",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "heritagedaily",
+      "url": "https://www.heritagedaily.com/category/archaeology-news/feed",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "sciencedaily-archaeology",
+      "url": "https://www.sciencedaily.com/rss/fossils_ruins/archaeology.xml",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "archaeology-orkney",
+      "url": "https://archaeologyorkney.com/feed/",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "historical-archaeology",
+      "url": "https://sha.org/feed/",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "stone-pages",
+      "url": "https://www.stonepages.com/news/index.rdf",
+      "tags": [
+        "archaeology"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "brien-foerster-youtube",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOavg1FtdeuyUTLz3wmuIKQ",
+      "tags": [
+        "alternative-history",
+        "commentary"
+      ],
+      "limit": 20,
+      "enabled": true
+    },
+    {
+      "name": "unchartedx-podcast",
+      "url": "https://podcast.unchartedx.com/feed.xml",
+      "tags": [
+        "alternative-history",
+        "commentary"
+      ],
+      "limit": 20,
+      "enabled": true
+    },
+    {
+      "name": "black-vault",
+      "url": "https://www.theblackvault.com/documentarchive/feed/",
+      "tags": [
+        "anomalies",
+        "declassified"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "the-debrief",
+      "url": "https://thedebrief.org/feed/",
+      "tags": [
+        "anomalies",
+        "science"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "muckrock",
+      "url": "https://www.muckrock.com/news/feeds/",
+      "tags": [
+        "public-records",
+        "investigative"
+      ],
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "name": "llama-cpp-releases",
+      "url": "https://github.com/ggml-org/llama.cpp/releases.atom",
+      "tags": [
+        "release",
+        "open-source"
+      ],
+      "limit": 10,
+      "enabled": true
+    },
+    {
+      "name": "ollama-releases",
+      "url": "https://github.com/ollama/ollama/releases.atom",
+      "tags": [
+        "release",
+        "open-source"
+      ],
+      "limit": 10,
+      "enabled": true
+    },
+    {
+      "name": "rsshub-releases",
+      "url": "https://github.com/DIYgod/RSSHub/releases.atom",
+      "tags": [
+        "release",
+        "open-source"
+      ],
+      "limit": 10,
+      "enabled": true
+    }
   ]
 }
