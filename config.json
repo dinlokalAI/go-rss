@@ -1,0 +1,9 @@
+{
+  "user_agent": "go-rss/0.1 (+local)",
+  "timeout_seconds": 15,
+  "feeds": [
+    {"name": "go-blog", "url": "https://go.dev/blog/feed.atom", "tags": ["programming"], "limit": 10, "enabled": true},
+    {"name": "hacker-news", "url": "https://hnrss.org/frontpage", "tags": ["technology"], "limit": 10, "enabled": true},
+    {"name": "openstreetmap", "url": "https://blog.openstreetmap.org/feed/", "tags": ["open-data"], "limit": 10, "enabled": true}
+  ]
+}

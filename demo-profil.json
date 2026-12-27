@@ -1,0 +1,9 @@
+{
+  "Name": "Demo – fiktiva poster",
+  "MinSources": 2,
+  "Topics": {
+    "Programmering": ["programming", "software", "programmering"],
+    "Teknik": ["technology", "hardware", "teknik"],
+    "Öppna data": ["open data", "mapping", "öppna data"]
+  }
+}

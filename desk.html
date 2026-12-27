@@ -1,0 +1,27 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Go RSS · Undersök</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#192f31;font:16px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:30px 5%}header,form,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c9d2cd;padding-bottom:18px}b{letter-spacing:.13em;font-size:13px}b:before{content:'◉';color:#008267;font-size:22px;vertical-align:middle;margin-right:10px}h1{font:normal clamp(38px,6vw,58px) Georgia;margin:28px 0 16px;letter-spacing:-.04em}input,button{padding:12px 16px;border:1px solid #c9d2cd;border-radius:8px;font:inherit;color:inherit;background:white}input{flex:1;min-width:120px}button{cursor:pointer}button.active,form button{background:#154c45;color:white}button:hover{border-color:#008267}a{color:#006956}aside{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}aside button{font-size:14px;padding:8px 13px}article{padding:20px 0;border-top:1px solid #c9d2cd;overflow-wrap:anywhere}h2{font-size:20px;margin:6px 0}p{margin:5px 0 10px;max-width:76ch}small,footer{color:#506765;font-size:14px}em{font:13px system-ui;display:inline-block;background:#dcece3;color:#155344;padding:4px 9px;border-radius:5px;margin:3px 6px 0 0}section{margin:24px 0 10px}footer{margin-top:24px}#count{font-weight:600}
+</style><main><header><b>GO RSS</b><span id="profile"></span></header>
+<h1>Undersök flödet</h1><form><input type="search" aria-label="Sökfras" placeholder="Sök i rubrik, text eller källa"><button>Sök</button></form>
+<aside></aside><small id="hint"></small><section><span id="count" aria-live="polite"></span><a id="download" download="rapport.json">Hämta sökresultat · JSON</a></section><div id="list"></div><footer>Analysen omfattar upp till 3 000 senaste sökträffar före ämnesurval. Olika domäner kan återge samma ursprungskälla.</footer></main>
+<script>
+const el=s=>document.querySelector(s), add=(root,tag,t)=>{const a=document.createElement(tag);a.textContent=t;root.append(a);return a}
+let report,seq=0
+function draw(topic=''){
+ const bar=el('aside'),list=el('#list');bar.replaceChildren();list.replaceChildren()
+ function chip(t,label){const b=add(bar,'button',label);b.className=t===topic?'active':'';b.onclick=()=>draw(t)}
+ chip('','Alla ämnen')
+ for(const s of report.Signals)chip(s.Topic,s.Topic+' · '+s.Hits)
+ const rows=report.Items.filter(a=>!topic||a.Topics.includes(topic))
+ const domains=new Set(rows.filter(a=>a.Link).map(a=>a.Source))
+ el('#count').textContent=rows.length+(rows.length===1?" träff":" träffar")+" · "+domains.size+(domains.size===1?" domän":" domäner")
+ el('#hint').textContent=topic?(domains.size>=report.Minimum?'Granska källorna sida vid sida.':'Under gränsen för granskning.')+' Gräns '+report.Minimum+' domäner.':'Välj ett ämne för att jämföra källor.'
+ if(!rows.length)add(list,'p','Inga matchningar i profilen. Prova en annan sökfras eller ändra profilens ordlista.')
+ for(const a of rows){const card=add(list,'article','');add(card,'small',(a.Date.slice(0,10)||'Datum saknas')+'   /   '+(a.Source||'Okänd källa'))
+ const h=add(card,'h2','');if(a.Link&&!a.Source.endsWith('.invalid')){const link=add(h,'a',a.Title);link.href=a.Link;link.rel='noreferrer';link.target='_blank'}else h.textContent=a.Title
+ add(card,'p',a.Summary.slice(0,450)+(a.Summary.length>450?'…':''));a.Topics.forEach(t=>add(card,'em',t))}
+ el('#download').href=URL.createObjectURL(new Blob([JSON.stringify({profile:report.Profile,topic,items:rows},null,2)],{type:'application/json'}))
+}
+async function load(){const id=++seq;try{const r=await fetch('/api/report?q='+encodeURIComponent(el('input').value));if(!r.ok)throw Error();const v=await r.json();if(id!==seq)return;report=v;el('#profile').textContent=v.Profile;draw()}catch{el('#count').textContent='Kunde inte läsa rapporten. Kontrollera servern.'}}
+el('form').onsubmit=e=>{e.preventDefault();load()};load()
+</script></html>

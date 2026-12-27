@@ -1,0 +1,9 @@
+{
+  "Name": "Go RSS",
+  "MinSources": 2,
+  "Topics": {
+    "Programmering": ["go", "programming", "software", "code", "programmering"],
+    "Teknik": ["technology", "hardware", "teknik", "computer"],
+    "Öppna data": ["open data", "openstreetmap", "mapping", "map", "öppna data"]
+  }
+}

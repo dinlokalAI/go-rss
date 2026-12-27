@@ -1,0 +1,14 @@
+/radar
+/rssagg
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.tmp
+/items.json
+/items.csv
+/rapport.json
+.env
+.env.*
+!.env.example
