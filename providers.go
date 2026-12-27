@@ -2,13 +2,20 @@ package main
 
 import (
 	"encoding/json"
+	"bytes"
 	"fmt"
 	"strings"
 )
 
 func parseProvider(kind string, data []byte) ([]rawItem, error) {
 	switch strings.ToLower(strings.TrimSpace(kind)) {
-	case "", "rss", "atom":
+	case "", "auto":
+		trimmed := bytes.TrimSpace(bytes.TrimPrefix(data, []byte{0xef, 0xbb, 0xbf}))
+		if len(trimmed) > 0 && trimmed[0] == '{' {
+			return parseProvider("json_feed", trimmed)
+		}
+		return parseFeed(trimmed)
+	case "rss", "atom":
 		return parseFeed(data)
 	case "json_feed":
 		var response struct {
