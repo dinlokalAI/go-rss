@@ -154,6 +154,26 @@
       ],
       "limit": 25,
       "enabled": true
+    },
+    {
+      "name": "brien-foerster-youtube",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOavg1FtdeuyUTLz3wmuIKQ",
+      "tags": [
+        "alternative-history",
+        "commentary"
+      ],
+      "limit": 20,
+      "enabled": true
+    },
+    {
+      "name": "unchartedx-podcast",
+      "url": "https://podcast.unchartedx.com/feed.xml",
+      "tags": [
+        "alternative-history",
+        "commentary"
+      ],
+      "limit": 20,
+      "enabled": true
     }
   ]
 }
