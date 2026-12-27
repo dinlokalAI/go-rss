@@ -13,3 +13,14 @@ func TestJSONProviders(t *testing.T) {
 		if _, err := parseProvider(tt.kind, []byte("{}")); err == nil { t.Fatalf("%s: expected missing array error", tt.kind) }
 	}
 }
+
+func TestAdditionalProviders(t *testing.T) {
+	tests := []struct { kind, body, title string }{
+		{"json_feed", `{"items":[{"id":"a","title":"Article","url":"https://example.com/a"}]}`, "Article"},
+		{"github_releases", `[{"id":123,"tag_name":"v1.0","html_url":"https://example.com/release"},{"id":124,"draft":true}]`, "v1.0"},
+	}
+	for _, tt := range tests {
+		items, err := parseProvider(tt.kind, []byte(tt.body))
+		if err != nil || len(items) != 1 || items[0].Title != tt.title { t.Fatalf("%s: %v %v", tt.kind, items, err) }
+	}
+}
